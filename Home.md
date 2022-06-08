@@ -9,7 +9,7 @@ Hi mom hi dad :)
 
 ### Código
 - Codificação de Huffman
-- Filas
+- [Filas](https://github.com/ReinaldoAssis/DSCodebase/wiki/Compara%C3%A7%C3%A3o-entre-filas)
 
 ### Testes
 - CuTest Framework
