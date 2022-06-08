@@ -8,7 +8,7 @@ Hi mom hi dad :)
 - Plot.py
 
 ### Código
-- Huffman
+- Codificação de Huffman
 - Filas
 
 ### Testes
