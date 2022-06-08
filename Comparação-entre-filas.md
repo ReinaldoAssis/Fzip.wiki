@@ -55,4 +55,20 @@ void enqueue_sh(priorityQueue **filapt, int v, int p, int *comparacoes)
     
 }
 ```
+### dequeue_sh(priorityQueue *fila)
+Recebe uma fila, retira o primeiro elemento da mesma (se ela não estiver vazia) e retorna a fila sem o elemento retirado.
+```C
+queueItem* dequeue_sh(priorityQueue *fila)
+{
+    if(fila->head == NULL)
+    {
+        printf("Priority queue underflow\n");
+        return NULL;
+    }
+    queueItem *item = fila->head;
+    fila->head = fila->head->next;
+    item->next = NULL;
+    return item;
+}
+```
 
