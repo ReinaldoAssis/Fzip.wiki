@@ -7,14 +7,14 @@ Aqui listaremos as funções utilizadas nessa implementação.
 
 ### newPriorityQueue
 Função responsável por criar uma fila de prioridades. Não recebe nenhum argumento. Retorna uma fila onde o primeiro elemento é nulo.
-'''C
+```C
 priorityQueue *newPriorityQueue()
 {
     priorityQueue *fila = (priorityQueue *) malloc(sizeof(priorityQueue));
     fila->head = NULL;
     return fila;
 }
-'''
+```
 #### enqueue_sh
 Responsável por enfileirar um item na fila, recebe 4 argumentos: _filapt_, _v_, _p_, _comparacoes_. _filapt_ - ponteiro duplo para a estrutura fila de prioridade. _v_ - valor do item a ser inserido. _p_ - prioridade do item. _comparacoes_ - é um argumento opcional, incrementa a variavel passada _n_ vezes para cada comparação que for realizada para o enfileiramento, podemos passar um ponteiro NULO se não quisermos utiliza-lo.
 
