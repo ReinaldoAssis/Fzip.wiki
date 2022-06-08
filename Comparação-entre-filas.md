@@ -71,4 +71,16 @@ queueItem* dequeue_sh(priorityQueue *fila)
     return item;
 }
 ```
+## Implementação com heap
+### newHeapQueue
+Cria e retorna uma heap
+```C
+heapQueue* newHeapQueue()
+{
+    heapQueue *heap = (heapQueue *) malloc(sizeof(heapQueue));
+    heap->size = 0;
+    return heap;
+}
+```
+
 
