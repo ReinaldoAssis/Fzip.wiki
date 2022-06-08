@@ -1,0 +1,48 @@
+# Experimento - Comparação entre filas
+
+Nesse experimento visamos demonstrar a diferença em complexidade entre as implementações de fila com lista encadeada e lista com heap.
+
+## Implementação com lista encadeada
+Aqui listaremos as funções utilizadas nessa implementação.
+
+#### enqueue_sh
+Responsável por enfileirar um item na fila, recebe 4 argumentos: _filapt_, _v_, _p_, _comparacoes_. _filapt_ - ponteiro duplo para a estrutura fila de prioridade. _v_ - valor do item a ser inserido. _p_ - prioridade do item. _comparacoes_ - é um argumento opcional, incrementa a variavel passada _n_ vezes para cada comparação que for realizada para o enfileiramento, podemos passar um ponteiro NULO se não quisermos utiliza-lo.
+
+```C
+void enqueue_sh(priorityQueue **filapt, int v, int p, int *comparacoes)
+{
+    bool comp = comparacoes != NULL;
+
+    priorityQueue *fila = *filapt;
+
+    queueItem *item = (queueItem *)malloc(sizeof(queueItem));
+    item->value = v;
+    item->priority = p;
+
+    if(fila->head == NULL)
+    {
+        fila->head = item;
+        return;
+    }
+
+    if (fila->head != NULL && (p > fila->head->priority))
+    {
+        item->next = fila->head;
+        fila->head = item;
+    }
+    else
+    {
+        queueItem *current = fila->head;
+        while(current->next != NULL && current->next->priority > p)
+        {
+            if(comp) *comparacoes+=1;
+            current = current->next;
+        }
+
+        item->next = current->next;
+        current->next = item;
+    }
+    
+}
+```
+
