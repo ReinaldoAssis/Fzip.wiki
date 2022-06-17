@@ -1,5 +1,136 @@
 # Codificação de Huffman
 
+## Huffman Tree
+#### new_hufftree_node
+Cria um novo nó de uma árvore huffman. Recebe _frequency_, _value_, _left_, _right_.
+```C
+//Creates a new huffman tree node
+//@param frequency: byte frequency/priority
+//@param value: byte value
+//@param left: left branch
+//@param right: right branch
+//@return hufftree_node root
+hufftree_node *new_hufftree_node(long long int frequency, unsigned char value, hufftree_node *left, hufftree_node *right);
+```
+
+#### parse_to_tree
+Cria a árvore de huffman a partir de da fila de prioridade. Recebe _heap_.
+```C
+//Builds the huffman tree from a priority queue
+//@param heap: priority queue
+//@return hufftree_node root
+hufftree_node *parse_to_tree(huffheapQueue *heap);
+```
+
+#### write_hufftree
+Escreve a árvore para um arquivo. Recebe _root_ e _f_.
+```C
+//writes huffman tree to file
+//@param root: huffman tree
+//@param f: output file
+void write_hufftree(hufftree_node *root, FILE *f);
+```
+
+#### find_hufftree_size
+Escreve o tamanho da árvore de huffman pelo ponteiro _size_ (long long int), também recebe _root_ (árvore de huffman).
+```C
+//finds huffman tree size
+//@param root: huffman tree
+//@param size: pointer to long long int
+void find_hufftree_size(hufftree_node *root, long long int *size);
+```
+
+#### is_leaf
+Testa se o nó em questão é uma folha, retorna true or false.
+```C
+//checks if node is a leaf
+//@param node: huffman tree node
+//@return bool
+bool is_leaf(hufftree_node *node);
+```
+
+## Huffman priority queue
+
+```C 
+//@return priority queue
+huffheapQueue *newHuffQueue();
+```
+
+#### 
+```C
+//@param value: byte value
+//@param priority: byte's frequency
+//@return huffmantree_node
+hufftree_node* newHeapNode(char value, int priority);
+```
+
+#### 
+```C
+//@param heap: priority queue
+//@param value: byte' value
+//@param priority: byte's frequency
+void huff_enqueue(huffheapQueue *heap, char value, int priority);
+```
+
+#### 
+```C
+//@param heap: priority queue
+//@param node: huffman tree node to be enqueued
+void huff_enqueue_from_node(huffheapQueue *heap, hufftree_node *node);
+```
+
+#### 
+```C
+//@param heap: priority queue
+//@return dequeued node
+hufftree_node* huff_dequeue(huffheapQueue *heap);
+```
+
+#### 
+```C
+//@param heap: priority queue
+//@param i: current index
+//@return parent index
+int huff_get_parent_index(huffheapQueue *heap, int i);
+```
+
+#### 
+```C
+//@param heap: priority queue
+//@param i: current index
+//@return left index
+int huff_get_left_index(huffheapQueue *heap, int i);
+```
+
+#### 
+```C
+//@param heap: priority queue
+//@param i: current index
+//@return right index
+int huff_get_right_index(huffheapQueue *heap, int i);
+```
+
+#### 
+```C
+//@param heap: priority queue
+//@param i: current index
+void min_heapify_huff(huffheapQueue *heap, int i);
+```
+
+#### 
+```C
+//@param heap: priority queue
+//@param i: current index
+//@return hufftree_node from given index
+hufftree_node* huff_item_of(huffheapQueue *heap, int i);
+```
+
+#### 
+```C
+//swaps huffmantree nodes
+void swap(hufftree_node **x, hufftree_node **y);
+```
+
 #### get_bytes_frequency
 Função responsável por ler a frequência de cada byte no dado arquivo. Recebe _frequency_ e _f_, sendo o ponteiro para uma long long int e o ponteiro para o arquivo em questão, respectivamente.
 ```C
