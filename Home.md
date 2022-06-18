@@ -8,8 +8,7 @@
 - [Filas](https://github.com/ReinaldoAssis/DSCodebase/wiki/Compara%C3%A7%C3%A3o-entre-filas)
 
 ### Testes
-- CuTest Framework
-- Divisão dos testes
+- [Testes unitários](https://github.com/ReinaldoAssis/DSCodebase/wiki/CuTest---Testes-unit%C3%A1rios#testes-unit%C3%A1rios) (CuTest Framework)
 
 ### Estrutura
 - Esquematização do projeto
