@@ -51,12 +51,15 @@ bool is_leaf(hufftree_node *node);
 
 ## Huffman priority queue
 
+#### newHuffQueue
+Aloca uma nova fila de prioridade (com heap).
 ```C 
 //@return priority queue
 huffheapQueue *newHuffQueue();
 ```
 
-#### 
+#### newHeapNode
+Aloca um novo nó de huffman.
 ```C
 //@param value: byte value
 //@param priority: byte's frequency
@@ -64,7 +67,8 @@ huffheapQueue *newHuffQueue();
 hufftree_node* newHeapNode(char value, int priority);
 ```
 
-#### 
+#### huff_enqueue
+Responsável por alocar e enfileirar um nó na fila. Recebe _heap_, _value_, _priority_. Com os argumentos de _value_ e _priority_ a função cria um novo nó de huffman e o enfileira.
 ```C
 //@param heap: priority queue
 //@param value: byte' value
@@ -72,21 +76,24 @@ hufftree_node* newHeapNode(char value, int priority);
 void huff_enqueue(huffheapQueue *heap, char value, int priority);
 ```
 
-#### 
+#### huff_enqueue_from_node
+Similar a função _huff_enqueue_, é responsável por enfileirar um nó já existente a fila. Recebe _heap_ e _node_.
 ```C
 //@param heap: priority queue
 //@param node: huffman tree node to be enqueued
 void huff_enqueue_from_node(huffheapQueue *heap, hufftree_node *node);
 ```
 
-#### 
+#### huff_dequeue
+Responsável por desenfileirar a fila. Recebe _heap_, retorna o nó desenfileirado.
 ```C
 //@param heap: priority queue
 //@return dequeued node
 hufftree_node* huff_dequeue(huffheapQueue *heap);
 ```
 
-#### 
+#### huff_get_parent_index
+Função auxiliar para a heap, retorna o index do nó pai.
 ```C
 //@param heap: priority queue
 //@param i: current index
@@ -94,7 +101,8 @@ hufftree_node* huff_dequeue(huffheapQueue *heap);
 int huff_get_parent_index(huffheapQueue *heap, int i);
 ```
 
-#### 
+#### huff_get_left_index
+Função auxiliar para a heap, retorna o nó a esquerda.
 ```C
 //@param heap: priority queue
 //@param i: current index
@@ -102,7 +110,8 @@ int huff_get_parent_index(huffheapQueue *heap, int i);
 int huff_get_left_index(huffheapQueue *heap, int i);
 ```
 
-#### 
+#### huff_get_right_index
+Função auxiliar para a heap, retorna o nó a direita.
 ```C
 //@param heap: priority queue
 //@param i: current index
@@ -110,14 +119,16 @@ int huff_get_left_index(huffheapQueue *heap, int i);
 int huff_get_right_index(huffheapQueue *heap, int i);
 ```
 
-#### 
+#### min_heapify_huff
+Responsável por sempre manter a heap com sua propriedade devida. Recebe _heap_ e _i_.
 ```C
 //@param heap: priority queue
 //@param i: current index
 void min_heapify_huff(huffheapQueue *heap, int i);
 ```
 
-#### 
+#### huff_item_of
+Retorna o item do index especificado. Recebe _heap_ e _i_.
 ```C
 //@param heap: priority queue
 //@param i: current index
@@ -125,11 +136,14 @@ void min_heapify_huff(huffheapQueue *heap, int i);
 hufftree_node* huff_item_of(huffheapQueue *heap, int i);
 ```
 
-#### 
+#### swap
+Responsável por trocar a posição de dois nós.
 ```C
 //swaps huffmantree nodes
 void swap(hufftree_node **x, hufftree_node **y);
 ```
+
+## Huffman
 
 #### get_bytes_frequency
 Função responsável por ler a frequência de cada byte no dado arquivo. Recebe _frequency_ e _f_, sendo o ponteiro para uma long long int e o ponteiro para o arquivo em questão, respectivamente.
