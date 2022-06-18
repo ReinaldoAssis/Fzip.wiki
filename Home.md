@@ -11,4 +11,4 @@
 - [Testes unitários](https://github.com/ReinaldoAssis/DSCodebase/wiki/CuTest---Testes-unit%C3%A1rios#testes-unit%C3%A1rios) (CuTest Framework)
 
 ### Estrutura
-- Esquematização do projeto
+- [Esquematização do projeto](https://github.com/ReinaldoAssis/DSCodebase/wiki/Estrutura)
